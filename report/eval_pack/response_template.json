@@ -1,0 +1,105 @@
+[
+  {
+    "id": "hell_0001",
+    "fields": {
+      "top_switch_channel": "",
+      "bottom_switch_channel": "",
+      "plc_brand": "",
+      "dp1_lcd_reading": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0002",
+    "fields": {
+      "sensor_tag": "",
+      "left_button_label": "",
+      "right_button_label": "",
+      "fault_indicator_label": "",
+      "dip_switch_settings": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0003",
+    "fields": {
+      "collar_stamped_code": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0004",
+    "fields": {
+      "elbow_alloy_grade": "",
+      "gas_line_marker": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0005",
+    "fields": {
+      "actuator_brand": "",
+      "dome_valve_state": "",
+      "action_type_label": "",
+      "rated_pressure_bar": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0006",
+    "fields": {
+      "occluded_warning_text": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0007",
+    "fields": {
+      "cabinet_model": "",
+      "safety_rule_count": "",
+      "internal_actuator_serial": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0008",
+    "fields": {
+      "unit_model": "",
+      "estop_collar_text": "",
+      "hmi_visible_label": "",
+      "live_chamber_temp_c": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0009",
+    "fields": {
+      "right_actuator_brand": "",
+      "left_actuator_model": "",
+      "door_controller_serial": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0010",
+    "fields": {
+      "quadrant_degree_scale": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0011",
+    "fields": {
+      "cylinder_red_sticker_text": "",
+      "solenoid_coil_voltage": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0012",
+    "fields": {
+      "gearbox_spec_code": ""
+    },
+    "raw_text": ""
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "hell_0001",
+    "fields": {
+      "model": "",
+      "serial_no": "",
+      "manufacturer": "",
+      "max_temp": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0002",
+    "fields": {
+      "reading": "",
+      "range": "",
+      "accuracy_class": "",
+      "calibration_id": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0003",
+    "fields": {
+      "tag_id": "",
+      "medium": "",
+      "design_pressure": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0004",
+    "fields": {
+      "pump_unit": "",
+      "flow_rate": "",
+      "bearing_temp": "",
+      "inspector": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0005",
+    "fields": {
+      "cabinet_id": "",
+      "voltage": "",
+      "ip_rating": "",
+      "breaker_amps": ""
+    },
+    "raw_text": ""
+  },
+  {
+    "id": "hell_0006",
+    "fields": {
+      "hazard_type": "",
+      "max_working_pressure": "",
+      "clearance_dist": ""
+    },
+    "raw_text": ""
+  }
+]

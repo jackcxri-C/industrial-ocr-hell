@@ -1,0 +1,35 @@
+# Raw uncleaned phone photos (NEVER commit unstripped EXIF/GPS originals)
+data/raw_drop/*
+!data/raw_drop/.gitkeep
+
+# Synthetic raw images containing test GPS EXIF bytes
+examples/demo_raw/*
+!examples/demo_raw/.gitkeep
+
+# Avoid duplicating cleaned dataset JPEGs inside exported manual packs
+report/eval_pack/images/
+
+# Idempotent ingestion hash manifests
+.ingest_manifest.json
+**/.ingest_manifest.json
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python & virtual environments
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

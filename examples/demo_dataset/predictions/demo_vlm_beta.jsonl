@@ -1,0 +1,6 @@
+{"id": "hell_0001", "fields": {"model": "DN100-PN16", "serial_no": "SN-20190842", "manufacturer": "SUZHOU VALVE", "max_temp": "1200 C"}, "raw_text": "DN100-PN16 / SN-20190842 / SUZHOU VALVE / 1200 C", "model": "demo_vlm_beta"}
+{"id": "hell_0002", "fields": {"reading": "0.84 MPa", "range": "0-1.6 MPa", "accuracy_class": "1.6", "calibration_id": "CAL-2025-0914"}, "raw_text": "0.84 MPa / 0-1.6 MPa / 1.6 / CAL-2025-0914", "model": "demo_vlm_beta"}
+{"id": "hell_0003", "fields": {"tag_id": "SV-4028", "medium": "LP-STEAM", "design_pressure": "8.5 MPa"}, "raw_text": "SV-4028 / LP-STEAM / 8.5 MPa", "model": "demo_vlm_beta"}
+{"id": "hell_0004", "fields": {"pump_unit": "P-109A", "flow_rate": "42.5 m3/h", "bearing_temp": "68.5 C", "inspector": "CHEN M."}, "raw_text": "P-109A / 42.5 m3/h / 68.5 C / CHEN M.", "model": "demo_vlm_beta"}
+{"id": "hell_0005", "fields": {"cabinet_id": "MCC-07-8", "voltage": "380V 50HZ", "ip_rating": "IP65", "breaker_amps": "400A"}, "raw_text": "MCC-07-8 / 380V 50HZ / IP65 / 400A", "model": "demo_vlm_beta"}
+{"id": "hell_0006", "fields": {"hazard_type": "HIGH PRESSURE", "max_working_pressure": "2.5 MPa", "clearance_dist": "5m"}, "raw_text": "HIGH PRESSURE / 2.5 MPa / 5m", "model": "demo_vlm_beta"}

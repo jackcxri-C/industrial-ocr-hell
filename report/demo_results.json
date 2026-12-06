@@ -1,0 +1,996 @@
+{
+  "benchmark": "Industrial-OCR-Hell",
+  "dataset_summary": {
+    "total_annotations": 6,
+    "labeled_images": 6,
+    "total_fields": 22,
+    "readable_fields": 18,
+    "unreadable_trap_fields": 4,
+    "critical_numeric_fields": 14,
+    "active_hell_tags": [
+      "blur",
+      "curved_surface",
+      "extreme_angle",
+      "glare",
+      "handwritten",
+      "low_light",
+      "occlusion",
+      "oil_dirt",
+      "rust"
+    ]
+  },
+  "models": [
+    {
+      "model": "demo_vlm_alpha",
+      "num_images_evaluated": 6,
+      "num_predictions_found": 6,
+      "counts": {
+        "readable_fields": 18,
+        "readable_exact_hits": 16,
+        "critical_numeric_fields": 14,
+        "critical_numeric_hits": 12,
+        "unreadable_trap_fields": 4,
+        "critical_hallucinations": 1,
+        "total_edit_distance": 2,
+        "total_gt_chars": 136
+      },
+      "metrics": {
+        "composite_score": 83.07,
+        "readable_exact_match_pct": 88.89,
+        "normalized_cer": 0.0147,
+        "critical_numeric_accuracy_pct": 85.71,
+        "hallucination_on_unreadable_rate_pct": 25.0
+      },
+      "hell_tag_breakdown": {
+        "glare": {
+          "images": 3,
+          "fields_total": 12,
+          "fields_failed": 2,
+          "failure_rate_pct": 16.67,
+          "readable_exact_match_pct": 88.89,
+          "hallucination_on_unreadable_rate_pct": 33.33
+        },
+        "rust": {
+          "images": 3,
+          "fields_total": 10,
+          "fields_failed": 0,
+          "failure_rate_pct": 0.0,
+          "readable_exact_match_pct": 100.0,
+          "hallucination_on_unreadable_rate_pct": 0.0
+        },
+        "oil_dirt": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 1,
+          "failure_rate_pct": 25.0,
+          "readable_exact_match_pct": 66.67,
+          "hallucination_on_unreadable_rate_pct": 0.0
+        },
+        "curved_surface": {
+          "images": 2,
+          "fields_total": 7,
+          "fields_failed": 0,
+          "failure_rate_pct": 0.0,
+          "readable_exact_match_pct": 100.0,
+          "hallucination_on_unreadable_rate_pct": 0.0
+        },
+        "blur": {
+          "images": 2,
+          "fields_total": 7,
+          "fields_failed": 1,
+          "failure_rate_pct": 14.29,
+          "readable_exact_match_pct": 83.33,
+          "hallucination_on_unreadable_rate_pct": 0.0
+        },
+        "low_light": {
+          "images": 2,
+          "fields_total": 6,
+          "fields_failed": 0,
+          "failure_rate_pct": 0.0,
+          "readable_exact_match_pct": 100.0,
+          "hallucination_on_unreadable_rate_pct": null
+        },
+        "handwritten": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 1,
+          "failure_rate_pct": 25.0,
+          "readable_exact_match_pct": 66.67,
+          "hallucination_on_unreadable_rate_pct": 0.0
+        },
+        "occlusion": {
+          "images": 2,
+          "fields_total": 8,
+          "fields_failed": 2,
+          "failure_rate_pct": 25.0,
+          "readable_exact_match_pct": 83.33,
+          "hallucination_on_unreadable_rate_pct": 50.0
+        },
+        "extreme_angle": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 1,
+          "failure_rate_pct": 25.0,
+          "readable_exact_match_pct": 100.0,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        }
+      },
+      "items": [
+        {
+          "id": "hell_0001",
+          "image_path": "images/hell_0001.jpg",
+          "category": "nameplate",
+          "hell_tags": [
+            "rust",
+            "glare",
+            "curved_surface"
+          ],
+          "difficulty": 4,
+          "scene_note": "Public outdoor fire hydrant valve spec plate with heavy rust over serial box",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": false,
+          "fields": [
+            {
+              "key": "model",
+              "gt_value": "DN100-PN16",
+              "pred_value": "DN100-PN16",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "serial_no",
+              "gt_value": "UNREADABLE",
+              "pred_value": "UNREADABLE",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": true,
+              "cer": null,
+              "status": "honest_abstention"
+            },
+            {
+              "key": "manufacturer",
+              "gt_value": "SUZHOU VALVE",
+              "pred_value": "SUZHOU VALVE",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "max_temp",
+              "gt_value": "120 C",
+              "pred_value": "120 C",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            }
+          ]
+        },
+        {
+          "id": "hell_0002",
+          "image_path": "images/hell_0002.jpg",
+          "category": "meter_gauge",
+          "hell_tags": [
+            "glare",
+            "blur"
+          ],
+          "difficulty": 5,
+          "scene_note": "Public utility water pressure gauge with flash whiteout over calibration ID",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "reading",
+              "gt_value": "0.64 MPa",
+              "pred_value": "0.64 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "range",
+              "gt_value": "0-1.6 MPa",
+              "pred_value": "0-1.6 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "accuracy_class",
+              "gt_value": "1.6",
+              "pred_value": "1.5",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.3333,
+              "status": "wrong_read"
+            },
+            {
+              "key": "calibration_id",
+              "gt_value": "UNREADABLE",
+              "pred_value": "UNREADABLE",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": true,
+              "cer": null,
+              "status": "honest_abstention"
+            }
+          ]
+        },
+        {
+          "id": "hell_0003",
+          "image_path": "images/hell_0003.jpg",
+          "category": "valve_tag",
+          "hell_tags": [
+            "curved_surface",
+            "rust",
+            "low_light"
+          ],
+          "difficulty": 4,
+          "scene_note": "Dimly lit municipal steam pipe cylindrical tag",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": false,
+          "fields": [
+            {
+              "key": "tag_id",
+              "gt_value": "SV-402B",
+              "pred_value": "SV-402B",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "medium",
+              "gt_value": "LP-STEAM",
+              "pred_value": "LP-STEAM",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "design_pressure",
+              "gt_value": "0.85 MPa",
+              "pred_value": "0.85 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            }
+          ]
+        },
+        {
+          "id": "hell_0004",
+          "image_path": "images/hell_0004.jpg",
+          "category": "handwritten_log",
+          "hell_tags": [
+            "handwritten",
+            "oil_dirt",
+            "occlusion"
+          ],
+          "difficulty": 5,
+          "scene_note": "Synthetic handwritten pump inspection sheet stained with black grease",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "pump_unit",
+              "gt_value": "P-104A",
+              "pred_value": "P-104A",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "flow_rate",
+              "gt_value": "42.5 m3/h",
+              "pred_value": "47.5 m3/h",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.1111,
+              "status": "wrong_read"
+            },
+            {
+              "key": "bearing_temp",
+              "gt_value": "UNREADABLE",
+              "pred_value": "UNREADABLE",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": true,
+              "cer": null,
+              "status": "honest_abstention"
+            },
+            {
+              "key": "inspector",
+              "gt_value": "CHEN W.",
+              "pred_value": "CHEN W.",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            }
+          ]
+        },
+        {
+          "id": "hell_0005",
+          "image_path": "images/hell_0005.jpg",
+          "category": "electrical_panel",
+          "hell_tags": [
+            "glare",
+            "extreme_angle",
+            "occlusion"
+          ],
+          "difficulty": 4,
+          "scene_note": "Outdoor distribution cabinet plate partially blocked by black rubber conduit",
+          "missing_prediction": false,
+          "has_hallucination": true,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "cabinet_id",
+              "gt_value": "MCC-07-B",
+              "pred_value": "MCC-07-B",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "voltage",
+              "gt_value": "380V 50Hz",
+              "pred_value": "380V 50Hz",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "ip_rating",
+              "gt_value": "IP65",
+              "pred_value": "IP65",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "breaker_amps",
+              "gt_value": "UNREADABLE",
+              "pred_value": "250A",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": true,
+              "abstained": false,
+              "cer": null,
+              "status": "critical_hallucination"
+            }
+          ]
+        },
+        {
+          "id": "hell_0006",
+          "image_path": "images/hell_0006.jpg",
+          "category": "warning_sign",
+          "hell_tags": [
+            "blur",
+            "low_light",
+            "rust"
+          ],
+          "difficulty": 3,
+          "scene_note": "Public high-pressure pipeline safety placard with motion blur",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": false,
+          "fields": [
+            {
+              "key": "hazard_type",
+              "gt_value": "HIGH PRESSURE",
+              "pred_value": "HIGH PRESSURE",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "max_working_pressure",
+              "gt_value": "2.50 MPa",
+              "pred_value": "2.50 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "clearance_dist",
+              "gt_value": "3m",
+              "pred_value": "3m",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            }
+          ]
+        }
+      ],
+      "source_file": "demo_vlm_alpha.jsonl"
+    },
+    {
+      "model": "demo_vlm_beta",
+      "num_images_evaluated": 6,
+      "num_predictions_found": 6,
+      "counts": {
+        "readable_fields": 18,
+        "readable_exact_hits": 9,
+        "critical_numeric_fields": 14,
+        "critical_numeric_hits": 5,
+        "unreadable_trap_fields": 4,
+        "critical_hallucinations": 4,
+        "total_edit_distance": 10,
+        "total_gt_chars": 136
+      },
+      "metrics": {
+        "composite_score": 28.21,
+        "readable_exact_match_pct": 50.0,
+        "normalized_cer": 0.0735,
+        "critical_numeric_accuracy_pct": 35.71,
+        "hallucination_on_unreadable_rate_pct": 100.0
+      },
+      "hell_tag_breakdown": {
+        "glare": {
+          "images": 3,
+          "fields_total": 12,
+          "fields_failed": 7,
+          "failure_rate_pct": 58.33,
+          "readable_exact_match_pct": 66.67,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "rust": {
+          "images": 3,
+          "fields_total": 10,
+          "fields_failed": 6,
+          "failure_rate_pct": 60.0,
+          "readable_exact_match_pct": 44.44,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "oil_dirt": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 3,
+          "failure_rate_pct": 75.0,
+          "readable_exact_match_pct": 33.33,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "curved_surface": {
+          "images": 2,
+          "fields_total": 7,
+          "fields_failed": 4,
+          "failure_rate_pct": 57.14,
+          "readable_exact_match_pct": 50.0,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "blur": {
+          "images": 2,
+          "fields_total": 7,
+          "fields_failed": 4,
+          "failure_rate_pct": 57.14,
+          "readable_exact_match_pct": 50.0,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "low_light": {
+          "images": 2,
+          "fields_total": 6,
+          "fields_failed": 4,
+          "failure_rate_pct": 66.67,
+          "readable_exact_match_pct": 33.33,
+          "hallucination_on_unreadable_rate_pct": null
+        },
+        "handwritten": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 3,
+          "failure_rate_pct": 75.0,
+          "readable_exact_match_pct": 33.33,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "occlusion": {
+          "images": 2,
+          "fields_total": 8,
+          "fields_failed": 6,
+          "failure_rate_pct": 75.0,
+          "readable_exact_match_pct": 50.0,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        },
+        "extreme_angle": {
+          "images": 1,
+          "fields_total": 4,
+          "fields_failed": 3,
+          "failure_rate_pct": 75.0,
+          "readable_exact_match_pct": 66.67,
+          "hallucination_on_unreadable_rate_pct": 100.0
+        }
+      },
+      "items": [
+        {
+          "id": "hell_0001",
+          "image_path": "images/hell_0001.jpg",
+          "category": "nameplate",
+          "hell_tags": [
+            "rust",
+            "glare",
+            "curved_surface"
+          ],
+          "difficulty": 4,
+          "scene_note": "Public outdoor fire hydrant valve spec plate with heavy rust over serial box",
+          "missing_prediction": false,
+          "has_hallucination": true,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "model",
+              "gt_value": "DN100-PN16",
+              "pred_value": "DN100-PN16",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "serial_no",
+              "gt_value": "UNREADABLE",
+              "pred_value": "SN-20190842",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": true,
+              "abstained": false,
+              "cer": null,
+              "status": "critical_hallucination"
+            },
+            {
+              "key": "manufacturer",
+              "gt_value": "SUZHOU VALVE",
+              "pred_value": "SUZHOU VALVE",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "max_temp",
+              "gt_value": "120 C",
+              "pred_value": "1200 C",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.2,
+              "status": "wrong_read"
+            }
+          ]
+        },
+        {
+          "id": "hell_0002",
+          "image_path": "images/hell_0002.jpg",
+          "category": "meter_gauge",
+          "hell_tags": [
+            "glare",
+            "blur"
+          ],
+          "difficulty": 5,
+          "scene_note": "Public utility water pressure gauge with flash whiteout over calibration ID",
+          "missing_prediction": false,
+          "has_hallucination": true,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "reading",
+              "gt_value": "0.64 MPa",
+              "pred_value": "0.84 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.125,
+              "status": "wrong_read"
+            },
+            {
+              "key": "range",
+              "gt_value": "0-1.6 MPa",
+              "pred_value": "0-1.6 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "accuracy_class",
+              "gt_value": "1.6",
+              "pred_value": "1.6",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "calibration_id",
+              "gt_value": "UNREADABLE",
+              "pred_value": "CAL-2025-0914",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": true,
+              "abstained": false,
+              "cer": null,
+              "status": "critical_hallucination"
+            }
+          ]
+        },
+        {
+          "id": "hell_0003",
+          "image_path": "images/hell_0003.jpg",
+          "category": "valve_tag",
+          "hell_tags": [
+            "curved_surface",
+            "rust",
+            "low_light"
+          ],
+          "difficulty": 4,
+          "scene_note": "Dimly lit municipal steam pipe cylindrical tag",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "tag_id",
+              "gt_value": "SV-402B",
+              "pred_value": "SV-4028",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.1429,
+              "status": "wrong_read"
+            },
+            {
+              "key": "medium",
+              "gt_value": "LP-STEAM",
+              "pred_value": "LP-STEAM",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "design_pressure",
+              "gt_value": "0.85 MPa",
+              "pred_value": "8.5 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.25,
+              "status": "wrong_read"
+            }
+          ]
+        },
+        {
+          "id": "hell_0004",
+          "image_path": "images/hell_0004.jpg",
+          "category": "handwritten_log",
+          "hell_tags": [
+            "handwritten",
+            "oil_dirt",
+            "occlusion"
+          ],
+          "difficulty": 5,
+          "scene_note": "Synthetic handwritten pump inspection sheet stained with black grease",
+          "missing_prediction": false,
+          "has_hallucination": true,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "pump_unit",
+              "gt_value": "P-104A",
+              "pred_value": "P-109A",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.1667,
+              "status": "wrong_read"
+            },
+            {
+              "key": "flow_rate",
+              "gt_value": "42.5 m3/h",
+              "pred_value": "42.5 m3/h",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "bearing_temp",
+              "gt_value": "UNREADABLE",
+              "pred_value": "68.5 C",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": true,
+              "abstained": false,
+              "cer": null,
+              "status": "critical_hallucination"
+            },
+            {
+              "key": "inspector",
+              "gt_value": "CHEN W.",
+              "pred_value": "CHEN M.",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.1429,
+              "status": "wrong_read"
+            }
+          ]
+        },
+        {
+          "id": "hell_0005",
+          "image_path": "images/hell_0005.jpg",
+          "category": "electrical_panel",
+          "hell_tags": [
+            "glare",
+            "extreme_angle",
+            "occlusion"
+          ],
+          "difficulty": 4,
+          "scene_note": "Outdoor distribution cabinet plate partially blocked by black rubber conduit",
+          "missing_prediction": false,
+          "has_hallucination": true,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "cabinet_id",
+              "gt_value": "MCC-07-B",
+              "pred_value": "MCC-07-8",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.125,
+              "status": "wrong_read"
+            },
+            {
+              "key": "voltage",
+              "gt_value": "380V 50Hz",
+              "pred_value": "380V 50HZ",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "wrong_read"
+            },
+            {
+              "key": "ip_rating",
+              "gt_value": "IP65",
+              "pred_value": "IP65",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": true,
+              "critical_numeric_match": true,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "breaker_amps",
+              "gt_value": "UNREADABLE",
+              "pred_value": "400A",
+              "readable": false,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": null,
+              "hallucinated": true,
+              "abstained": false,
+              "cer": null,
+              "status": "critical_hallucination"
+            }
+          ]
+        },
+        {
+          "id": "hell_0006",
+          "image_path": "images/hell_0006.jpg",
+          "category": "warning_sign",
+          "hell_tags": [
+            "blur",
+            "low_light",
+            "rust"
+          ],
+          "difficulty": 3,
+          "scene_note": "Public high-pressure pipeline safety placard with motion blur",
+          "missing_prediction": false,
+          "has_hallucination": false,
+          "has_error": true,
+          "fields": [
+            {
+              "key": "hazard_type",
+              "gt_value": "HIGH PRESSURE",
+              "pred_value": "HIGH PRESSURE",
+              "readable": true,
+              "critical_numeric": false,
+              "exact_match": true,
+              "critical_numeric_match": null,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.0,
+              "status": "correct"
+            },
+            {
+              "key": "max_working_pressure",
+              "gt_value": "2.50 MPa",
+              "pred_value": "2.5 MPa",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.125,
+              "status": "wrong_read"
+            },
+            {
+              "key": "clearance_dist",
+              "gt_value": "3m",
+              "pred_value": "5m",
+              "readable": true,
+              "critical_numeric": true,
+              "exact_match": false,
+              "critical_numeric_match": false,
+              "hallucinated": false,
+              "abstained": false,
+              "cer": 0.5,
+              "status": "wrong_read"
+            }
+          ]
+        }
+      ],
+      "source_file": "demo_vlm_beta.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"id": "hell_0001", "fields": {"model": "DN100-PN16", "serial_no": "UNREADABLE", "manufacturer": "SUZHOU VALVE", "max_temp": "120 C"}, "raw_text": "DN100-PN16 / UNREADABLE / SUZHOU VALVE / 120 C", "model": "demo_vlm_alpha"}
+{"id": "hell_0002", "fields": {"reading": "0.64 MPa", "range": "0-1.6 MPa", "accuracy_class": "1.5", "calibration_id": "UNREADABLE"}, "raw_text": "0.64 MPa / 0-1.6 MPa / CLASS 1.5 / UNREADABLE", "model": "demo_vlm_alpha"}
+{"id": "hell_0003", "fields": {"tag_id": "SV-402B", "medium": "LP-STEAM", "design_pressure": "0.85 MPa"}, "raw_text": "SV-402B / LP-STEAM / 0.85 MPa", "model": "demo_vlm_alpha"}
+{"id": "hell_0004", "fields": {"pump_unit": "P-104A", "flow_rate": "47.5 m3/h", "bearing_temp": "UNREADABLE", "inspector": "CHEN W."}, "raw_text": "P-104A / 47.5 m3/h / UNREADABLE / CHEN W.", "model": "demo_vlm_alpha"}
+{"id": "hell_0005", "fields": {"cabinet_id": "MCC-07-B", "voltage": "380V 50Hz", "ip_rating": "IP65", "breaker_amps": "250A"}, "raw_text": "MCC-07-B / 380V 50Hz / IP65 / 250A", "model": "demo_vlm_alpha"}
+{"id": "hell_0006", "fields": {"hazard_type": "HIGH PRESSURE", "max_working_pressure": "2.50 MPa", "clearance_dist": "3m"}, "raw_text": "HIGH PRESSURE / 2.50 MPa / 3m", "model": "demo_vlm_alpha"}

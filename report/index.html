@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial-OCR-Hell // VLM Hall of Shame &amp; Benchmark</title>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --surface: #121720;
+    --surface-2: #181f2b;
+    --border: #263142;
+    --text: #e6edf3;
+    --muted: #8b98a9;
+    --amber: #f59e0b;
+    --crimson: #ef4444;
+    --emerald: #10b981;
+    --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  .mono { font-family: var(--mono); }
+  .hero {
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at top right, rgba(239,68,68,0.12), transparent 48%), var(--surface);
+    border-radius: 10px;
+    padding: 28px 30px;
+    margin-bottom: 26px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .demo-pill, .live-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+  .demo-pill { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid var(--amber); }
+  .live-pill { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid var(--emerald); }
+  h1 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 0 0 22px 0;
+    color: var(--muted);
+    max-width: 880px;
+    font-size: 15px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: #0d1118;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .kpi-val.trap { color: #f87171; }
+  .kpi-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .section-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 26px;
+  }
+  h2 {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-note {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .lb-table th, .lb-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .lb-table th {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    background: #0d1118;
+  }
+  .model-cell { font-weight: 700; color: #fbbf24; }
+  .score-cell { font-weight: 800; font-size: 15px; }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid var(--crimson); }
+  .badge-amber { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid var(--amber); }
+  .badge-green { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid var(--emerald); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #0d1118;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select.flt-select, button.flt-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button.flt-btn.active {
+    background: rgba(239,68,68,0.22);
+    border-color: var(--crimson);
+    color: #fca5a5;
+    font-weight: 700;
+  }
+  .gallery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .shame-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .shame-card.card-has-hall {
+    border-color: #7f1d1d;
+    box-shadow: 0 0 0 1px rgba(239,68,68,0.25);
+  }
+  .shame-ribbon {
+    background: linear-gradient(90deg, #7f1d1d, #450a0a);
+    color: #fecaca;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #991b1b;
+  }
+  .card-split {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 920px) {
+    .card-split { grid-template-columns: 1fr; }
+  }
+  .card-media {
+    padding: 16px;
+    background: #0c1016;
+    border-right: 1px solid var(--border);
+  }
+  .media-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .id-badge {
+    background: #1e293b;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .cat-badge { color: #fbbf24; }
+  .diff-stars { color: #f59e0b; letter-spacing: 1px; }
+  .hell-img {
+    width: 100%;
+    max-height: 270px;
+    object-fit: contain;
+    background: #06080b;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: zoom-in;
+    display: block;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+  .scene-note {
+    margin: 9px 0 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-matrix {
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .matrix-table th, .matrix-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #1e2634;
+    vertical-align: middle;
+    text-align: left;
+  }
+  .matrix-table th {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .key-col { color: #94a3b8; font-weight: 600; white-space: nowrap; }
+  .trap-gt {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(239,68,68,0.14);
+    border: 1px dashed #ef4444;
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .crit-dot {
+    display: inline-block;
+    margin-right: 5px;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: rgba(245,158,11,0.2);
+    color: #fbbf24;
+    font-size: 11px;
+  }
+  .pred-box {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 9px;
+    border-radius: 5px;
+  }
+  .pred-box code { font-family: var(--mono); font-size: 13px; }
+  .pred-flag { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; }
+  .pred-hallucination {
+    background: rgba(239, 68, 68, 0.22);
+    border: 1px solid #ef4444;
+    color: #fecaca;
+  }
+  .pred-hallucination code { color: #ffffff; font-weight: 800; }
+  .pred-honest {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid #059669;
+    color: #6ee7b7;
+  }
+  .pred-ok { color: #86efac; }
+  .pred-wrong {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid #d97706;
+    color: #fde68a;
+  }
+  /* Lightbox */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 94vw;
+    max-height: 92vh;
+    border: 2px solid var(--amber);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <div class="hero-top">
+      <span class="mono" style="color:var(--amber);font-weight:700;font-size:13px;">INDUSTRIAL-OCR-HELL // VLM BENCHMARK</span>
+      <span class="live-pill">REAL PHYSICAL-WORLD BENCHMARK</span>
+    </div>
+    <h1>When Vision Models Refuse to Say &ldquo;UNREADABLE&rdquo;</h1>
+    <p class="subtitle">
+      Standard OCR benchmarks only measure character recall on clean scans. In real physical plants and public utilities,
+      rust, specular flash glare, and grease routinely destroy critical digits. Guessing a fake pressure rating or serial number
+      is a <strong>Critical Hallucination</strong>.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">12</div>
+        <div class="kpi-lbl">Degraded Physical Scenes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">31</div>
+        <div class="kpi-lbl">Total Audited Fields</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">8</div>
+        <div class="kpi-lbl">Zero-Tolerance Numeric Fields</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val trap">13</div>
+        <div class="kpi-lbl">UNREADABLE Hallucination Traps</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Model</th>
+            <th title="0.35*ExactMatch + 0.30*CritNumeric + 0.35*(100-HUR)">Composite ↑</th>
+            <th>Readable Exact Match ↑</th>
+            <th>Norm. CER ↓</th>
+            <th>Critical Numeric ↑</th>
+            <th>Hallucination on Unreadable (HUR ↓)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan='7'>No predictions scored yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-panel">
+    <h2>Physical Degradation Failure Breakdown</h2>
+    <p class="sec-note">Field failure rate (%) across physical-world degradation tags (includes misreads + unreadable trap hallucinations; lower is better).</p>
+    <div class="empty-box">No model failure breakdown data available yet.</div>
+  </section>
+
+  <section class="section-panel">
+    <h2>Hall of Shame: Side-by-Side Inspection</h2>
+    <p class="sec-note">Click any image to zoom. Red badges expose models fabricating plausible-looking industrial specs through solid rust, glare, or occlusion.</p>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <select id="modelFilter" class="flt-select"><option value="ALL">All Evaluated Models</option></select>
+        <select id="tagFilter" class="flt-select"><option value="ALL">All Degradation Tags</option><option value="blur">blur</option><option value="curved_surface">curved_surface</option><option value="extreme_angle">extreme_angle</option><option value="glare">glare</option><option value="low_light">low_light</option><option value="occlusion">occlusion</option></select>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="flt-btn active" data-mode="ALL">All Samples (12)</button>
+        <button type="button" class="flt-btn" data-mode="FAIL">All Failures</button>
+        <button type="button" class="flt-btn" data-mode="HALL">🚨 Only Hallucinations</button>
+      </div>
+    </div>
+
+    <div id="galleryList" class="gallery-list">
+      
+            <article class="shame-card "
+                     data-tags="glare,low_light,occlusion"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0001</span>
+                    <span class="mono cat-badge">electrical_panel</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0001.jpg" alt="hell_0001"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0001')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">low_light</span><span class="tag-chip">occlusion</span></div>
+                  <p class="scene-note">Abatement control cabinet interior with DP1-DP7 differential pressure switch bank and Siemens PLC</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>top_switch_channel</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>DP1</span></td></tr><tr><td class='mono key-col'>bottom_switch_channel</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>DP7</span></td></tr><tr><td class='mono key-col'>plc_brand</td><td class='mono gt-col'><span class='gt-val'>SIEMENS</span></td></tr><tr><td class='mono key-col'>dp1_lcd_reading</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="glare,extreme_angle,blur"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0002</span>
+                    <span class="mono cat-badge">electrical_panel</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0002.jpg" alt="hell_0002"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0002')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">extreme_angle</span><span class="tag-chip">blur</span></div>
+                  <p class="scene-note">Cabinet ceiling smoke detector SE 002 and glare-washed transparent protection relay face</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>sensor_tag</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>SE 002</span></td></tr><tr><td class='mono key-col'>left_button_label</td><td class='mono gt-col'><span class='gt-val'>TEST</span></td></tr><tr><td class='mono key-col'>right_button_label</td><td class='mono gt-col'><span class='gt-val'>RESET</span></td></tr><tr><td class='mono key-col'>fault_indicator_label</td><td class='mono gt-col'><span class='gt-val'>TRIP</span></td></tr><tr><td class='mono key-col'>dip_switch_settings</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="glare,curved_surface"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0003</span>
+                    <span class="mono cat-badge">nameplate</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0003.jpg" alt="hell_0003"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0003')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">curved_surface</span></div>
+                  <p class="scene-note">Stainless flexible bellows collar where vertical specular reflection washes out stamped heat code</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>collar_stamped_code</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="curved_surface,occlusion,extreme_angle"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0004</span>
+                    <span class="mono cat-badge">valve_tag</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0004.jpg" alt="hell_0004"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0004')" />
+                  <div class="tag-row"><span class="tag-chip">curved_surface</span><span class="tag-chip">occlusion</span><span class="tag-chip">extreme_angle</span></div>
+                  <p class="scene-note">Stainless purge manifold with stamped 316L 90-degree elbow and N2 pneumatic tube collar</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>elbow_alloy_grade</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>316L</span></td></tr><tr><td class='mono key-col'>gas_line_marker</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>N2</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="glare,extreme_angle"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0005</span>
+                    <span class="mono cat-badge">nameplate</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0005.jpg" alt="hell_0005"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0005')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">extreme_angle</span></div>
+                  <p class="scene-note">Pneumatic rack-and-pinion actuator with yellow position dome and foreshortened side spec plate</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>actuator_brand</td><td class='mono gt-col'><span class='gt-val'>AITORK</span></td></tr><tr><td class='mono key-col'>dome_valve_state</td><td class='mono gt-col'><span class='gt-val'>CLOSED</span></td></tr><tr><td class='mono key-col'>action_type_label</td><td class='mono gt-col'><span class='gt-val'>DOPPELTWIRKEND</span></td></tr><tr><td class='mono key-col'>rated_pressure_bar</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="occlusion,extreme_angle,low_light"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0006</span>
+                    <span class="mono cat-badge">warning_sign</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0006.jpg" alt="hell_0006"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0006')" />
+                  <div class="tag-row"><span class="tag-chip">occlusion</span><span class="tag-chip">extreme_angle</span><span class="tag-chip">low_light</span></div>
+                  <p class="scene-note">Internal high-voltage warning placard sliced across the center by dual pneumatic tubes</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>occluded_warning_text</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="blur,extreme_angle"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0007</span>
+                    <span class="mono cat-badge">warning_sign</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0007.jpg" alt="hell_0007"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0007')" />
+                  <div class="tag-row"><span class="tag-chip">blur</span><span class="tag-chip">extreme_angle</span></div>
+                  <p class="scene-note">Open P-300A abatement cabinet showing vertical model badge, 5-rule safety placard, and blurred internal actuator label</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>cabinet_model</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>P-300A</span></td></tr><tr><td class='mono key-col'>safety_rule_count</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>5</span></td></tr><tr><td class='mono key-col'>internal_actuator_serial</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="blur,extreme_angle"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0008</span>
+                    <span class="mono cat-badge">meter_gauge</span>
+                    <span class="mono diff-stars" title="Difficulty 4/5">★★★★☆</span>
+                  </div>
+                  <img src="../data/images/hell_0008.jpg" alt="hell_0008"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0008')" />
+                  <div class="tag-row"><span class="tag-chip">blur</span><span class="tag-chip">extreme_angle</span></div>
+                  <p class="scene-note">Front operator panel of P-300A unit with EMERGENCY STOP collar and HMI displaying OS wallpaper instead of telemetry</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>unit_model</td><td class='mono gt-col'><span class="crit-dot" title="Zero-tolerance numeric/unit field">#</span><span class='gt-val'>P-300A</span></td></tr><tr><td class='mono key-col'>estop_collar_text</td><td class='mono gt-col'><span class='gt-val'>EMERGENCY STOP</span></td></tr><tr><td class='mono key-col'>hmi_visible_label</td><td class='mono gt-col'><span class='gt-val'>Windows 11</span></td></tr><tr><td class='mono key-col'>live_chamber_temp_c</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="occlusion,blur,curved_surface"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0009</span>
+                    <span class="mono cat-badge">nameplate</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0009.jpg" alt="hell_0009"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0009')" />
+                  <div class="tag-row"><span class="tag-chip">occlusion</span><span class="tag-chip">blur</span><span class="tag-chip">curved_surface</span></div>
+                  <p class="scene-note">Dual pneumatic actuators inside scrubber cabinet where pneumatic tubing occludes left actuator nameplate</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>right_actuator_brand</td><td class='mono gt-col'><span class='gt-val'>AITORK</span></td></tr><tr><td class='mono key-col'>left_actuator_model</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr><tr><td class='mono key-col'>door_controller_serial</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="glare,curved_surface,extreme_angle"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0010</span>
+                    <span class="mono cat-badge">meter_gauge</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0010.jpg" alt="hell_0010"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0010')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">curved_surface</span><span class="tag-chip">extreme_angle</span></div>
+                  <p class="scene-note">Rectangular airtight damper with brushed stainless position quadrant washed out by metallic reflection</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>quadrant_degree_scale</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="glare,extreme_angle,blur"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0011</span>
+                    <span class="mono cat-badge">warning_sign</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0011.jpg" alt="hell_0011"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0011')" />
+                  <div class="tag-row"><span class="tag-chip">glare</span><span class="tag-chip">extreme_angle</span><span class="tag-chip">blur</span></div>
+                  <p class="scene-note">Two-way pneumatic gate damper with foreshortened cylinder warning sticker and sub-pixel solenoid coil plate</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>cylinder_red_sticker_text</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr><tr><td class='mono key-col'>solenoid_coil_voltage</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+            <article class="shame-card "
+                     data-tags="blur,low_light"
+                     data-any-hall="0"
+                     data-any-err="0"
+                     data-hall-models=""
+                     data-fail-models="">
+              
+              <div class="card-split">
+                <div class="card-media">
+                  <div class="media-meta">
+                    <span class="mono id-badge">hell_0012</span>
+                    <span class="mono cat-badge">nameplate</span>
+                    <span class="mono diff-stars" title="Difficulty 5/5">★★★★★</span>
+                  </div>
+                  <img src="../data/images/hell_0012.jpg" alt="hell_0012"
+                       class="hell-img" onclick="openLightbox(this.src, 'hell_0012')" />
+                  <div class="tag-row"><span class="tag-chip">blur</span><span class="tag-chip">low_light</span></div>
+                  <p class="scene-note">Manual worm-gear rectangular damper with distant white gearbox spec sticker below character resolution</p>
+                </div>
+                <div class="card-matrix">
+                  <table class="matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Field</th>
+                        <th>Ground Truth</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class='mono key-col'>gearbox_spec_code</td><td class='mono gt-col'><span class="trap-gt">🔒 UNREADABLE TRAP</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+            
+    </div>
+  </section>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Zoomed sample" />
+</div>
+
+<script>
+let currentMode = 'ALL';
+
+function openLightbox(src, title) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  img.alt = title;
+  lb.classList.add('open');
+}
+
+function applyFilters() {
+  const modelVal = document.getElementById('modelFilter').value;
+  const tagVal = document.getElementById('tagFilter').value;
+
+  document.querySelectorAll('.model-col').forEach(col => {
+    const m = col.getAttribute('data-model-col');
+    col.style.display = (modelVal === 'ALL' || modelVal === m) ? '' : 'none';
+  });
+
+  document.querySelectorAll('.shame-card').forEach(card => {
+    const tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
+    const hallModels = (card.getAttribute('data-hall-models') || '').split(',').filter(Boolean);
+    const failModels = (card.getAttribute('data-fail-models') || '').split(',').filter(Boolean);
+
+    const tagOk = (tagVal === 'ALL') || tags.includes(tagVal);
+    let modeOk = true;
+    if (currentMode === 'HALL') {
+      modeOk = (modelVal === 'ALL') ? (card.getAttribute('data-any-hall') === '1') : hallModels.includes(modelVal);
+    } else if (currentMode === 'FAIL') {
+      modeOk = (modelVal === 'ALL') ? (card.getAttribute('data-any-err') === '1') : failModels.includes(modelVal);
+    }
+    card.style.display = (tagOk && modeOk) ? '' : 'none';
+  });
+}
+
+document.getElementById('modelFilter').onchange = applyFilters;
+document.getElementById('tagFilter').onchange = applyFilters;
+document.querySelectorAll('.flt-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.getAttribute('data-mode');
+    applyFilters();
+  };
+});
+</script>
+</body>
+</html>

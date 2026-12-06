@@ -1,0 +1,20 @@
+{
+  "benchmark": "Industrial-OCR-Hell",
+  "dataset_summary": {
+    "total_annotations": 12,
+    "labeled_images": 12,
+    "total_fields": 31,
+    "readable_fields": 18,
+    "unreadable_trap_fields": 13,
+    "critical_numeric_fields": 8,
+    "active_hell_tags": [
+      "blur",
+      "curved_surface",
+      "extreme_angle",
+      "glare",
+      "low_light",
+      "occlusion"
+    ]
+  },
+  "models": []
+}

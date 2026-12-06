@@ -1,0 +1,8 @@
+Pillow>=10.0.0
+pytest>=8.0.0
+
+# Optional SDKs for `tools/evaluate.py --mode api`
+# Note: `evaluate.py` already includes zero-dependency urllib HTTP clients for
+# OpenAI-compatible and Gemini endpoints. Uncomment only if you prefer SDKs:
+# openai>=1.40.0
+# google-genai>=0.8.0
